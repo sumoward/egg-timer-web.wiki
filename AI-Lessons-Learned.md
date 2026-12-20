@@ -1,19 +1,13 @@
-# AI & Agent Lessons Learned (Egg Timer Web PWA)
+# AI Lessons Learned — Egg, exactly — Web
 
-This page records what we learned about working with AI and autonomous coding agents while building **Egg, exactly — the web app** (`sumoward/egg-timer-web`).
+## Offline files still have to behave like HTTP media
 
-## How AI & Agents Interacted with a Zero-Build PWA
+[Devin Review on PR #1](https://github.com/sumoward/egg-timer-web/pull/1) found that a cached `bytes=0-1` probe got the entire alarm with HTTP 200. The worker now returns bounded 206 responses or 416 for unsatisfiable ranges, covered by regression tests. The test did not play audio in Safari.
 
-- **Splitting `timer.js` from `app.js` unlocks deterministic Node tests:** Keeping countdown math, absolute deadlines, and ice-bath transitions out of DOM handlers allowed agents to verify every edge case in `test/` without needing a headless browser for every edit.
-- **Service-worker cache lists drift if unchecked:** In plain-JS PWAs, adding an asset without updating `sw.js` causes silent offline failures. Explicit cache manifests and automated asset-list checks keep agents honest.
-- **Explicit `AGENTS.md` guardrails prevent over-claiming:** Documenting clearly that this is a local/optional-Pages PWA (not an app-store listing) kept agent-written docs and UI copy grounded and accurate.
+## Round the display, not the deadline
 
-## Verification Boundaries
+The same review found that pausing 500 ms into a run and resuming immediately added 500 ms. Paused state now preserves fractional seconds; only the display rounds up. Review also found the MIT notice missing from the build; the build copies it and the worker caches it with both font notices.
 
-- **Node unit tests vs. real browser audio & sleep behavior:** Timer math verifies cleanly in Node, whereas mobile browser autoplay policies, Web Audio / `<audio>` unlock on user gesture, and background tab throttling require testing in real desktop and mobile browsers.
+## A green build is not a deployment
 
-## Practical Takeaways
-
-- **Put pure state machines in their own zero-DOM module:** It makes small vanilla-JS apps just as testable as typed framework apps.
-- **Verify offline caching after every asset change:** Always test a reload with DevTools set to Offline.
-- **Use `AGENTS.md` to state scope and honesty rules:** Clear boundaries keep AI-authored READMEs free of exaggerated deployment claims.
+The initial Pages settings API returned 403. The agent added a configuration guard and verified enabled, legacy, forbidden, missing and server-error responses. CI could pass with deployment skipped at the original merge. Desktop Chrome verified offline use and audible stops; that did not establish physical-phone sleep or Safari playback.

@@ -1,12 +1,8 @@
-### Egg Timer (Web) Wiki
+## Egg, exactly — Web
 
-- [Home](Home)
-- [Overview and Setup](Overview-and-Setup)
-- [AI & Agent Lessons Learned](AI-Lessons-Learned)
-
----
-
-**Links**
-- [Repository](https://github.com/sumoward/egg-timer-web)
-- [Egg Timer Collection](https://github.com/sumoward/egg-timer-site)
-- [sumoward Learning Lab](https://sumoward.github.io)
+- [Home](https://github.com/sumoward/egg-timer-web/wiki/Home)
+- [Setup and Build](https://github.com/sumoward/egg-timer-web/wiki/Setup-and-Build)
+- [Topics and Structure](https://github.com/sumoward/egg-timer-web/wiki/Topics-and-Structure)
+- [Usage](https://github.com/sumoward/egg-timer-web/wiki/Usage)
+- [Testing](https://github.com/sumoward/egg-timer-web/wiki/Testing)
+- [AI Lessons Learned](https://github.com/sumoward/egg-timer-web/wiki/AI-Lessons-Learned)
